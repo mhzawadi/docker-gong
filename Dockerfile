@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL org.opencontainers.image.authors="matt@horwood.biz"
 
 # Install required deb packages
@@ -11,8 +11,6 @@ RUN apk update && apk upgrade && \
 WORKDIR /var/www/html
 COPY . .
 RUN mv nginx_site.conf /etc/nginx/http.d/default.conf; \
-    ln -s /dev/stdout /var/log/php-fpm.www.log; \
-    ln -s /dev/stdout /var/log/php-fpm.log; \
     ln -s /dev/stdout /var/log/nginx/access.log; \
     mv /var/www/html/start.sh /start.sh; \
     chmod +x /start.sh;
